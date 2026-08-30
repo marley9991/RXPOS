@@ -1,0 +1,17 @@
+import fs from "node:fs";
+import path from "node:path";
+const root = "/tmp/pharmaflow-backup-audit";
+fs.rmSync(root, { recursive: true, force: true });
+fs.mkdirSync(path.join(root, "data"), { recursive: true });
+process.env.PHARMAFLOW_DB_PATH = path.join(root, "data", "pharmaflow.db");
+process.env.AUDIT_CHAIN_KEY = "backup-integrity-test-key";
+const { initializeDatabase } = await import("../server/database.js");
+const { createDatabaseBackup } = await import("../server/backup.js");
+const Database = (await import("better-sqlite3")).default;
+initializeDatabase();
+const backup = await createDatabaseBackup();
+const restored = new Database(backup, { readonly: true });
+const result = restored.prepare("PRAGMA integrity_check").pluck().get();
+if (result !== "ok") throw new Error(`SQLite integrity check failed: ${result}`);
+restored.close();
+console.log("SQLite backup integrity test passed.");

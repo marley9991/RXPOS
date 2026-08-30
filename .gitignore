@@ -1,0 +1,12 @@
+node_modules/
+dist-client/
+dist-server/
+.env
+logs/
+data/*.db
+data/*.db-*
+data/.audit-chain.key
+data/first-run-admin.txt
+backups/*.db
+*.bin
+*.zip

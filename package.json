@@ -1,0 +1,40 @@
+{
+  "name": "pharmaflow-local-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first pharmacy POS runtime with SQLite, FEFO transactions, audit chain, and thermal receipt support.",
+  "scripts": {
+    "dev:server": "tsx server/index.ts",
+    "dev:client": "vite --host 127.0.0.1",
+    "build": "vite build && tsc -p tsconfig.server.json",
+    "start": "NODE_ENV=production node dist-server/index.js",
+    "test": "tsx tests/fefo.test.ts && tsx tests/audit-integrity.test.ts && tsx tests/drawer.test.ts && tsx tests/backup-integrity.test.ts",
+    "check": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.4.1",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "lucide-react": "^0.468.0",
+    "node-thermal-printer": "^4.5.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "sonner": "^2.0.7",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.6.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^5.0.2",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.7"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": { "@/*": ["client/src/*"] }
+  },
+  "include": [
+    "client/src/main.tsx",
+    "client/src/App.tsx",
+    "client/src/pages/Home.tsx",
+    "client/src/lib/api.ts",
+    "vite.config.ts"
+  ],
+  "exclude": ["client/src/lib/utils.ts", "client/src/components/ui/**", "client/src/components/Map.tsx", "client/src/const.ts", "client/src/hooks/**", "client/src/pages/NotFound.tsx"]
+}
